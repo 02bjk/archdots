@@ -116,7 +116,7 @@ fi
 #==================Dotfiles install=============
 cd "$SCRIPT_DIR" || { echo "${RED}Unable to change to $SCRIPT_DIR${NC}"; exit 1; }
 
-cp -r ./Anya-cursors /usr/share/icons/
+sudo cp -r ./Anya-cursors /usr/share/icons/
 
 hardln() {
     local src="$1" dst="$2" bak
@@ -167,7 +167,7 @@ hardln bin/sysupdate  "$USER_HOME_LOCAL/sysupdate"
 hardln bash/.bashrc   "$USER_HOME/.bashrc"
 
 #================Installing pkgs====================
-source "$SCRIPT_DIR/script/pkg-install"
+source "$SCRIPT_DIR/bin/pkg-install"
 
 #------------------------------------------------------
 # Firewall: KDE Connect + SSH
