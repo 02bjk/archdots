@@ -1,0 +1,92 @@
+window-rule {
+
+    match app-id=r#"^zen$"#
+    // open-maximized true
+}
+
+window-rule {
+
+    match app-id=r#"^org.ladybird.Ladybird$"#
+    open-maximized true
+}
+
+window-rule {
+
+    match app-id=r#"^brave-origin$"#
+    open-maximized true
+}
+
+window-rule {
+    match app-id=r#"^vesktop$"#
+
+
+    open-maximized false
+    open-focused false
+}
+
+window-rule {
+    match app-id=r#"^steam$"#
+
+    open-maximized false
+    open-focused false
+}
+
+window-rule {
+    match app-id="steam" title="Friends List"
+
+    open-floating true
+    default-column-width { fixed 400; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id="steam" title="Steam Settings"
+
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 500; }
+}
+
+window-rule {
+    match app-id=r#"^steam_app_[0-9]+$"#
+	opacity 1.0
+    open-on-workspace "games"
+    open-fullscreen true
+    open-focused true
+}
+
+window-rule {
+    match app-id=r#"^mpv$"#
+	opacity 1.0
+    open-maximized true
+    open-focused true
+}
+
+window-rule {
+
+  geometry-corner-radius 20
+
+
+  clip-to-geometry true
+}
+
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+debug {
+
+  honor-xdg-activation-with-invalid-serial
+}
+
+window-rule {
+	draw-border-with-background false
+    opacity 0.85
+    background-effect {
+        blur true
+        xray true
+    }
+}

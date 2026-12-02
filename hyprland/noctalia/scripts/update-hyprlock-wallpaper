@@ -1,0 +1,4 @@
+#!/bin/sh
+
+ln -sf "$NOCTALIA_WALLPAPER_PATH" \
+    "$HOME/.var/current-wallpaper"

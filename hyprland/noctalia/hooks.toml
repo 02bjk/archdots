@@ -1,0 +1,2 @@
+[hooks]
+wallpaper_changed = "~/.config/noctalia/scripts/update-hyprlock-wallpaper"

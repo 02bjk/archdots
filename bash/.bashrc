@@ -1,5 +1,6 @@
+
 ####################
-#credits to chris titus for functions of this scripts 
+#credits to chris titus for functions of this scripts
 ####################
 get_color() { tput setaf "$1"; }
 
@@ -82,7 +83,7 @@ alias snano='sedit'
 alias vim='nvim'
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-alias grep='rg'
+#alias grep='rg'
 alias bashrc='nvim ~/.bashrc'
 #alias sudo='pkexec'
 

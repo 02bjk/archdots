@@ -1,0 +1,314 @@
+[bar.default]
+background_opacity = 0.59999998658895493
+center = [ "clock", "media" ]
+end = [ "tray", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "notifications" ]
+margin_ends = 0
+position = "left"
+radius = 0
+radius_bottom_left = 2
+radius_bottom_right = 11
+radius_top_right = 11
+start = [ "launcher", "workspaces", "privacy" ]
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "noctalia/wallhaven:shortcut"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[dock]
+background_opacity = 0.59999998658895493
+cross_axis_padding = 2
+enabled = true
+icon_size = 28
+launcher_icon = "brand-databricks"
+main_axis_padding = 13
+radius = 12
+radius_bottom_left = 2
+radius_bottom_right = 2
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[hooks]
+wallpaper_changed = "~/.config/noctalia/scripts/update-hyprlock-wallpaper"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = false
+    timeout = 300.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 360.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+enabled = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@eDP-1", "lockscreen-login-box@eDP-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 313.0
+    cx = 172.5
+    cy = 114.0
+    output = "WAYLAND-1"
+    placement_height = 217.0
+    placement_width = 345.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.0
+    cy = 718.0
+    output = "eDP-1"
+    placement_height = 900.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 800.0
+    cy = 718.0
+    output = "eDP-2"
+    placement_height = 900.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[osd]
+background_opacity = 0.59999998658895493
+
+[plugin_settings."noctalia/bitwarden"]
+clear_clipboard_seconds = 30
+server_url = "https://vault.bitwarden.eu"
+vault_timeout = "custom"
+
+[plugin_settings."noctalia/wallhaven"]
+download_dir = "/home/sb/Pictures/Wallpapers"
+
+[plugins]
+enabled = [ "noctalia/translator", "noctalia/wallpaper_depth", "noctalia/wallhaven", "02bjk/searxng" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    enabled = false
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+[shell]
+password_style = "random"
+screen_time_enabled = true
+
+    [shell.launcher]
+    app_grid = true
+    sort_by_usage = false
+
+    [shell.panel]
+    session_placement = "floating"
+    session_position = "center"
+    transparency_mode = "glass"
+
+    [shell.screenshot]
+    annotate = true
+    directory = "/home/sb/Pictures/Screenshots"
+
+    [shell.session]
+    grid = true
+
+        [[shell.session.actions]]
+        action = "lock"
+        command = "hyprlock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "4"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        command = "hyprshutdown -t 'Shutting down...' --post-cmd 'systemctl poweroff'"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "power"
+        label = "Shutdown"
+        variant = "destructive"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "auto"
+pure_black_dark = true
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kitty", "qt" ]
+    community_ids = [ "brave-origin" ]
+
+[wallpaper]
+transition_on_startup = true
+
+    [wallpaper.default]
+    path = "/home/sb/Pictures/Wallpapers/wallhaven-ymz61d.jpg"
+
+    [wallpaper.last]
+    path = "/home/sb/Pictures/Wallpapers/wallhaven-ymz61d.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/sb/Pictures/Wallpapers/wallhaven-ymz61d.jpg"
+
+[widget.battery]
+display_mode = "graphic"
+hide_when_full = true
+
+[widget.bluetooth]
+hide_when_adapter_off = true
+hide_when_no_connected_device = true
+
+[widget.clock]
+format = "{:%H:%M:%S}"
+
+[widget.control-center]
+glyph = "wave-saw-tool"
+
+[widget.media]
+hide_when_no_media = true
+show_progress = true
+title_scroll = "always"
+
+[widget.network]
+show_vpn_label = true
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.tray]
+drawer = true
+match_adjacent_spacing = true
+
+[widget.workspaces]
+label_source = "name"

@@ -1,0 +1,70 @@
+#!/bin/usr/env bash
+
+#--------------------------------
+# `Cachyos_repo` & `PKG_PATH` variable are defined in `archdots-install.sh`
+# This script is not a standalone script in order to run it seperatly first define below variables and uncomment them
+
+#Cachyos_repo=
+#PKG_PATH=
+#--------------------------------
+
+
+#-----------------------------------------------------
+# Pacman packages
+#-----------------------------------------------------
+if [[ ! -f $PKG_PATH ]]; then
+    echo "${RED}Package list not found: $PKG_PATH${NC}" >&2
+else
+    # Drop blank lines and comments
+    mapfile -t pkgs < <(grep -vE '^\s*(#|$)' "$PKG_PATH" || true)
+
+    if ((${#pkgs[@]})); then
+        echo "${GREEN}Installing ${#pkgs[@]} packages...${NC}"
+        # Fast path: one transaction. If anything fails, retry one by one.
+        if ! sudo pacman -S --needed --noconfirm "${pkgs[@]}"; then
+            echo "${YELLOW}Batch install failed, retrying individually...${NC}"
+            for item in "${pkgs[@]}"; do
+                sudo pacman -S --needed --noconfirm "$item" ||
+                    echo "${RED}$item not found or installation failed${NC}"
+            done
+        fi
+    fi
+fi
+
+#-----------------------------------------------------
+# Cachyos / AUR packages
+#-----------------------------------------------------
+aur_list=("brave-origin-bin" "onlyoffice-bin" "shelly" "vesktop-bin" "zen-browser-bin")
+
+for pkg in "${aur_list[@]}"; do
+    if pacman -Si "$pkg" &>/dev/null; then            # available in an enabled repo
+        sudo pacman -S --needed --noconfirm "$pkg" ||
+            echo "${RED}$pkg installation failed${NC}"
+    elif command -v paru &>/dev/null; then            # fall back to AUR
+        paru -S --needed --noconfirm "$pkg" ||
+            echo "${RED}$pkg installation failed (AUR)${NC}"
+    else
+        echo "${RED}Skipping $pkg: not in enabled repos and AUR is disabled${NC}"
+    fi
+done
+
+#-----------------------------------------------------
+# Flatpak / Flathub packages
+#-----------------------------------------------------
+flatpak_user_packages=(
+    "moe.launcher.an-anime-game-launcher"
+)
+
+if command -v flatpak &>/dev/null; then
+    flatpak remote-add --user --if-not-exists flathub \
+        https://flathub.org/repo/flathub.flatpakrepo ||
+        echo "${RED}Failed to add Flathub for user${NC}"
+
+    flatpak install --user --noninteractive flathub "${flatpak_user_packages[@]}" ||
+        echo "${RED}Some flatpak packages failed to install${NC}"
+
+    # Wayland for flatpak apps
+    flatpak override --user --socket=wayland --socket=fallback-x11 --nosocket=x11 --share=ipc
+else
+    echo "${YELLOW}flatpak not installed, skipping Flatpak section${NC}"
+fi
