@@ -8,8 +8,8 @@
 // https://niri-wm.github.io/niri/Configuration:-Input
 
 // Include files
-include "niri/window-rules.kdl"
-include "niri/keybinds.kdl"
+include "modules/window-rules.kdl"
+include "modules/keybinds.kdl"
 
 prefer-no-csd
 
@@ -437,4 +437,4 @@ cursor {
     xcursor-size 28
 }
 
-include "noctalia.kdl"
+
